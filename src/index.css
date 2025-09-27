@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&family=Fredoka+One&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Comic Neue', cursive;
+    @apply bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50;
+  }
+}
+
+@layer components {
+  .rainbow-text {
+    @apply bg-rainbow-animated bg-400% bg-clip-text text-transparent;
+    animation: rainbow 3s ease-in-out infinite;
+  }
+  
+  .rainbow-bg {
+    @apply bg-rainbow-animated bg-400%;
+    animation: rainbow 3s ease-in-out infinite;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-lg bg-white/20 border border-white/30 shadow-xl;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-twister-red via-twister-blue to-twister-yellow text-white font-bold py-3 px-6 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply bg-white/80 backdrop-blur-sm text-gray-800 font-semibold py-3 px-6 rounded-full border border-gray-200 hover:bg-white hover:shadow-lg transform hover:scale-105 transition-all duration-300 active:scale-95;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-twister-blue focus:ring-2 focus:ring-twister-blue/20 outline-none transition-all duration-300 bg-white/80 backdrop-blur-sm;
+  }
+  
+  .card {
+    @apply bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/30 p-6;
+  }
+  
+  .page-container {
+    @apply min-h-screen flex flex-col;
+  }
+  
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-twister-red to-twister-blue rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-twister-blue to-twister-yellow;
+}
+
+/* Loading animation */
+.loading-dots {
+  display: inline-block;
+}
+
+.loading-dots::after {
+  content: '';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
+
+/* Focus styles for accessibility */
+.focus-visible:focus {
+  @apply outline-none ring-2 ring-twister-blue ring-offset-2;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
